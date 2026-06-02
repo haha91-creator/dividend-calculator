@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무료 대출 상담 신청 — 계산기모음</title>
+<meta name="description" content="주택담보대출, 신용대출, 사업자대출 등 대출 전문 상담사가 직접 연락드립니다. 무료로 신청하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f2942;
+    --blue: #1a5fa8;
+    --blue-light: #2b7de9;
+    --sky: #e8f2ff;
+    --accent: #ff6b35;
+    --accent-light: #fff3ee;
+    --text: #1a1a2e;
+    --text-sub: #5a6a7a;
+    --border: #d8e4f0;
+    --bg: #f5f8fc;
+    --white: #ffffff;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .nav-brand {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14px;
+    text-decoration: none;
+    margin-right: 8px;
+  }
+  nav a {
+    font-size: 13px;
+    color: var(--text-sub);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--sky); color: var(--blue); }
+  nav a.active {
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 52px 20px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .hero p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 24px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .hero-stat span {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .trust-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .trust-icon {
+    font-size: 18px;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* STEP INDICATOR */
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 28px;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-sub);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .step.active .step-num {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .step.active { color: var(--text); font-weight: 500; }
+  .step-line {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 8px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 18px; }
+
+  /* LOAN TYPE GRID */
+  .loan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media(max-width: 480px) {
+    .loan-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 22px; }
+  }
+  .loan-btn {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 14px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .loan-btn:hover { border-color: var(--blue-light); background: var(--sky); }
+  .loan-btn.on {
+    border-color: var(--blue);
+    background: var(--sky);
+  }
+  .loan-btn .licon { font-size: 22px; margin-bottom: 5px; }
+  .loan-btn .lname { font-size: 13px; font-weight: 500; color: var(--text); }
+  .loan-btn .ldesc { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+  .loan-btn.on .lname { color: var(--blue); }
+
+  /* AMOUNT SLIDER */
+  .amount-display {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .amount-display .num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .amount-display .unit { font-size: 16px; color: var(--text-sub); }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--blue);
+    height: 5px;
+    cursor: pointer;
+  }
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 6px;
+  }
+
+  /* FIELDS */
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+  .req { color: var(--red); margin-left: 2px; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--blue-light);
+  }
+  .field input.err, .field select.err { border-color: var(--red); }
+  .field textarea { resize: vertical; min-height: 90px; line-height: 1.7; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+
+  /* TIME CHIPS */
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--text-sub);
+    font-family: inherit;
+    transition: all 0.13s;
+  }
+  .chip:hover { border-color: var(--blue-light); background: var(--sky); }
+  .chip.on { border-color: var(--blue); background: var(--sky); color: var(--blue); font-weight: 500; }
+
+  /* PRIVACY */
+  .privacy-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.8;
+    margin-bottom: 14px;
+    max-height: 110px;
+    overflow-y: auto;
+  }
+  .check-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .check-label input[type=checkbox] {
+    width: 18px; height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* SUBMIT */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, transform 0.1s;
+    margin-top: 4px;
+  }
+  .submit-btn:hover { background: var(--navy); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { background: var(--border); color: var(--text-sub); cursor: default; }
+
+  .notice {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 12px;
+  }
+
+  /* SUCCESS */
+  #successPage {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px;
+  }
+  #successPage h2 { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+  #successPage p { font-size: 14px; color: var(--text-sub); line-height: 1.8; margin-bottom: 28px; }
+  .back-btn {
+    display: inline-block;
+    padding: 11px 28px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--white);
+  }
+  .back-btn:hover { background: var(--sky); border-color: var(--blue); color: var(--blue); }
+
+  /* HELPER */
+  .err-msg { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+  .show { display: block !important; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://www.yss365.com/" class="nav-brand">계산기모음</a>
+    <a href="https://www.yss365.com/">💰 배당금</a>
+    <a href="https://www.yss365.com/salary.html">💵 연봉</a>
+    <a href="https://www.yss365.com/loan.html">🏦 대출이자</a>
+    <a href="https://www.yss365.com/retire.html">🏖️ 퇴직금</a>
+    <a href="https://www.yss365.com/tax.html">📝 연말정산</a>
+    <a href="https://www.yss365.com/house.html">🏠 주택구매비용</a>
+    <a href="#" class="active">💬 대출 상담</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">✅ 무료 · 부담 없음 · 빠른 답변</div>
+  <h1>대출 무료 상담 신청</h1>
+  <p>전문 대출 상담사가 직접 연락드려 최적의 조건을 찾아드립니다</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>3일 이내</strong><span>답변 완료</span></div>
+    <div class="hero-stat"><strong>100%</strong><span>무료 상담</span></div>
+    <div class="hero-stat"><strong>10+</strong><span>금융사 비교</span></div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🔒</span> 개인정보 안전 보호</div>
+    <div class="trust-item"><span class="trust-icon">📞</span> 원하는 시간에 연락</div>
+    <div class="trust-item"><span class="trust-icon">🏦</span> 여러 은행 한번에 비교</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- 성공 화면 -->
+  <div id="successPage">
+    <div class="success-icon">✅</div>
+    <h2>상담 신청이 완료되었습니다!</h2>
+    <p>입력하신 연락처로 <strong>영업일 기준 3일 이내</strong> 연락드리겠습니다.<br>
+    빠른 상담을 원하시면 연락 가능 시간을 꼭 확인해 주세요.</p>
+    <button class="back-btn" onclick="resetForm()">다시 신청하기</button>
+  </div>
+
+  <!-- 폼 -->
+  <div id="formPage">
+
+    <!-- ① 대출 종류 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">🏦</span> 어떤 대출이 필요하신가요? <span class="req">*</span></div>
+      <div class="loan-grid" id="loanGrid">
+        <button class="loan-btn" onclick="pickLoan(this,'주택담보대출')">
+          <div class="licon">🏠</div>
+          <div class="lname">주택담보대출</div>
+          <div class="ldesc">아파트·빌라·단독</div>
+        </button>
+        <button class="loan-btn" onclick="pickLoan(this,'전세자금대출')">
+          <div class="licon">🔑</div>
+          <div class="lname">전세자금대출</div>
+          <div class="ldesc">전세보증금 마련</div>
+        </button>
+        <button class="loan-btn" onclick="pickLoan(this,'신용대출')">
+          <div class="licon">💳</div>
+          <div class="lname">신용대출</div>
+          <div class="ldesc">직장인·개인</div>
+        </button>
+        <button class="loan-btn" onclick="pickLoan(this,'사업자대출')">
+          <div class="licon">🏢</div>
+          <div class="lname">사업자대출</div>
+          <div class="ldesc">법인·개인사업자</div>
+        </button>
+        <button class="loan-btn" onclick="pickLoan(this,'대환대출')">
+          <div class="licon">🔄</div>
+          <div class="lname">대환·갈아타기</div>
+          <div class="ldesc">금리 낮추기</div>
+        </button>
+        <button class="loan-btn" onclick="pickLoan(this,'기타')">
+          <div class="licon">💬</div>
+          <div class="lname">기타 / 모름</div>
+          <div class="ldesc">상담사와 결정</div>
+        </button>
+      </div>
+      <div id="loanErr" class="err-msg">대출 종류를 선택해주세요.</div>
+    </div>
+
+    <!-- ② 희망 금액 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">💰</span> 희망 대출 금액</div>
+      <div class="amount-display">
+        <span class="num" id="amountNum">1억</span>
+        <span class="unit"> 원</span>
+      </div>
+      <input type="range" id="amountSlider" min="1000" max="50000" step="1000" value="10000"
+        oninput="updateAmount(this.value)">
+      <div class="range-labels"><span>1,000만원</span><span>5억원</span></div>
+    </div>
+
+    <!-- ③ 고객 정보 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">👤</span> 연락처 정보</div>
+      <div class="row2">
+        <div class="field">
+          <label>이름 <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="홍길동">
+          <div id="nameErr" class="err-msg">이름을 입력해주세요.</div>
+        </div>
+        <div class="field">
+          <label>휴대폰 번호 <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="010-0000-0000" oninput="fmtPhone(this)">
+          <div id="phoneErr" class="err-msg">연락처를 입력해주세요.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>연락 가능한 시간</label>
+        <div class="chips" id="timeChips">
+          <button class="chip" onclick="pickTime(this)">오전 9–11시</button>
+          <button class="chip" onclick="pickTime(this)">오전 11–오후 1시</button>
+          <button class="chip" onclick="pickTime(this)">오후 1–3시</button>
+          <button class="chip" onclick="pickTime(this)">오후 3–6시</button>
+          <button class="chip" onclick="pickTime(this)">저녁 6시 이후</button>
+          <button class="chip" onclick="pickTime(this)">언제든지</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>직업 유형</label>
+        <select id="jobType">
+          <option value="">선택 (선택사항)</option>
+          <option>직장인 (정규직)</option>
+          <option>직장인 (계약직·파견)</option>
+          <option>개인사업자</option>
+          <option>법인사업자</option>
+          <option>프리랜서</option>
+          <option>주부·무직</option>
+          <option>기타</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ④ 상담 내용 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">📝</span> 추가 상담 내용 (선택)</div>
+      <div class="field">
+        <textarea id="memo" placeholder="예) 신용등급 낮은데 가능한지 궁금합니다 / 다른 대출이 있는데 추가 가능한지 / 최대 한도가 얼마인지 알고 싶습니다"></textarea>
+      </div>
+    </div>
+
+    <!-- ⑤ 개인정보 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">🔒</span> 개인정보 수집 동의</div>
+      <div class="privacy-wrap">
+        수집 항목: 이름, 휴대폰 번호, 직업 유형, 대출 희망 내용<br>
+        수집 목적: 대출 상담 연결 및 상담사 배정<br>
+        보유 기간: 상담 완료 후 즉시 파기 (최대 30일)<br>
+        귀하는 개인정보 수집·이용에 동의하지 않을 권리가 있으며, 동의 거부 시 상담 서비스 이용이 제한될 수 있습니다.
+      </div>
+      <label class="check-label">
+        <input type="checkbox" id="privacyCheck">
+        개인정보 수집 및 이용에 동의합니다. <span class="req">*</span>
+      </label>
+      <div id="privacyErr" class="err-msg">개인정보 수집 동의가 필요합니다.</div>
+    </div>
+
+    <!-- 제출 -->
+    <!-- ✅ Formspree 사용: action의 YOUR_FORM_ID를 실제 ID로 교체하세요 -->
+    <form id="consultForm" action="https://formspree.io/f/xgoqgzak" method="POST" onsubmit="return handleSubmit(event)">
+      <input type="hidden" name="대출종류" id="hLoanType">
+      <input type="hidden" name="희망금액" id="hAmount">
+      <input type="hidden" name="이름" id="hName">
+      <input type="hidden" name="연락처" id="hPhone">
+      <input type="hidden" name="연락가능시간" id="hTime">
+      <input type="hidden" name="직업유형" id="hJob">
+      <input type="hidden" name="상담내용" id="hMemo">
+      <input type="hidden" name="_subject" value="새 대출 상담 신청이 접수되었습니다">
+      <button type="submit" class="submit-btn">무료 상담 신청하기 →</button>
+    </form>
+    <p class="notice">신청 후 영업일 기준 3일 이내 연락드립니다 · 부담 없이 신청하세요</p>
+
+  </div><!-- /formPage -->
+</div><!-- /page -->
+
+<script>
+  let loanType = '';
+  let timeSlot = '';
+
+  function pickLoan(el, val) {
+    document.querySelectorAll('.loan-btn').forEach(b => b.classList.remove('on'));
+    el.classList.add('on');
+    loanType = val;
+    document.getElementById('loanErr').classList.remove('show');
+  }
+
+  function pickTime(el) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    el.classList.add('on');
+    timeSlot = el.textContent;
+  }
+
+  function updateAmount(v) {
+    const w = parseInt(v);
+    let label = '';
+    if (w < 10000) label = (w / 1000).toFixed(0) + '천만';
+    else if (w === 10000) label = '1억';
+    else if (w % 10000 === 0) label = (w / 10000) + '억';
+    else {
+      const uk = Math.floor(w / 10000);
+      const man = (w % 10000) / 1000;
+      label = uk + '억 ' + man.toFixed(0) + '천만';
+    }
+    document.getElementById('amountNum').textContent = label;
+  }
+
+  function fmtPhone(el) {
+    let v = el.value.replace(/\D/g, '');
+    if (v.length <= 3) el.value = v;
+    else if (v.length <= 7) el.value = v.slice(0,3) + '-' + v.slice(3);
+    else el.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
+  }
+
+  function handleSubmit(e) {
+    let ok = true;
+
+    if (!loanType) {
+      document.getElementById('loanErr').classList.add('show');
+      ok = false;
+    }
+    const name = document.getElementById('name').value.trim();
+    if (!name) {
+      document.getElementById('nameErr').classList.add('show');
+      document.getElementById('name').classList.add('err');
+      ok = false;
+    } else {
+      document.getElementById('nameErr').classList.remove('show');
+      document.getElementById('name').classList.remove('err');
+    }
+    const phone = document.getElementById('phone').value.trim();
+    if (phone.length < 10) {
+      document.getElementById('phoneErr').classList.add('show');
+      document.getElementById('phone').classList.add('err');
+      ok = false;
+    } else {
+      document.getElementById('phoneErr').classList.remove('show');
+      document.getElementById('phone').classList.remove('err');
+    }
+    if (!document.getElementById('privacyCheck').checked) {
+      document.getElementById('privacyErr').classList.add('show');
+      ok = false;
+    } else {
+      document.getElementById('privacyErr').classList.remove('show');
+    }
+
+    if (!ok) { e.preventDefault(); return false; }
+
+    // 히든 필드 채우기
+    const amtW = parseInt(document.getElementById('amountSlider').value);
+    document.getElementById('hLoanType').value = loanType;
+    document.getElementById('hAmount').value = (amtW / 1000).toFixed(1) + '억원';
+    document.getElementById('hName').value = name;
+    document.getElementById('hPhone').value = phone;
+    document.getElementById('hTime').value = timeSlot || '미선택';
+    document.getElementById('hJob').value = document.getElementById('jobType').value || '미입력';
+    document.getElementById('hMemo').value = document.getElementById('memo').value || '없음';
+
+    // Formspree ID가 설정되지 않은 경우 데모 모드로 처리
+    if (document.getElementById('consultForm').action.includes('YOUR_FORM_ID')) {
+      e.preventDefault();
+      showSuccess();
+      return false;
+    }
+
+    // Formspree로 실제 전송 후 성공 화면
+    e.preventDefault();
+    fetch(document.getElementById('consultForm').action, {
+      method: 'POST',
+      body: new FormData(document.getElementById('consultForm')),
+      headers: { 'Accept': 'application/json' }
+    }).then(r => {
+      if (r.ok) showSuccess();
+      else alert('전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+    }).catch(() => alert('네트워크 오류가 발생했습니다.'));
+
+    return false;
+  }
+
+  function showSuccess() {
+    document.getElementById('formPage').style.display = 'none';
+    document.getElementById('successPage').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('formPage').style.display = 'block';
+    document.getElementById('successPage').style.display = 'none';
+    document.querySelectorAll('.loan-btn').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    document.getElementById('name').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('memo').value = '';
+    document.getElementById('jobType').value = '';
+    document.getElementById('privacyCheck').checked = false;
+    document.getElementById('amountSlider').value = 10000;
+    document.getElementById('amountNum').textContent = '1억';
+    loanType = ''; timeSlot = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
