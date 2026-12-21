@@ -16,17 +16,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>알바수당 계산기 — 시급 주휴수당 야간수당 계산</title>
   <meta name="description" content="시급, 근무시간을 입력하면 주휴수당, 야간수당, 초과근무수당까지 포함한 실제 알바 급여를 자동으로 계산합니다. 2026년 최저시급 기준." />
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f5f7fa; --surface: #ffffff; --surface2: #f0f3f8; --border: #e2e8f0;
-      --text: #1a202c; --text2: #64748b; --text3: #94a3b8;
-      --green: #0d9488; --green-light: #f0fdfa;
-      --blue: #2563eb; --blue-light: #eff6ff;
-      --red: #dc2626; --red-light: #fef2f2;
-      --amber: #d97706; --amber-light: #fffbeb;
-      --purple: #7c3aed; --purple-light: #f5f3ff;
+      --bg: #f4f3ef; --surface: #ffffff; --surface2: #efede7; --border: #e2dfd6;
+      --text: #17191c; --text2: #545a63; --text3: #8b9098;
+      --green: #17604d; --green-light: #ecf2ef;
+      --blue: #2c4f7c; --blue-light: #edf1f6;
+      --red: #b23a2a; --red-light: #f7eeeb;
+      --amber: #9a6412; --amber-light: #f6f0e2;
+      --purple: #5a4a82; --purple-light: #f0eef5;
       --radius: 12px; --radius-sm: 8px;
     }
     body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
@@ -45,7 +45,7 @@
     .hero { text-align: center; margin-bottom: 2rem; }
     .hero h1 { font-size: 28px; font-weight: 600; margin-bottom: 0.5rem; }
     .hero p { color: var(--text2); }
-    .mw-badge { display: inline-block; background: var(--green-light); color: var(--green); font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 20px; margin-top: 8px; border: 1px solid #99f6e4; }
+    .mw-badge { display: inline-block; background: var(--green-light); color: var(--green); font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 20px; margin-top: 8px; border: 1px solid #c9dbd3; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
     .card-title { display: flex; align-items: center; font-size: 16px; font-weight: 600; margin-bottom: 1.25rem; }
     .step-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: var(--green); color: white; border-radius: 50%; font-size: 13px; font-weight: 600; margin-right: 8px; flex-shrink: 0; }
@@ -78,11 +78,11 @@
     .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
     @media (max-width: 520px) { .metrics { grid-template-columns: 1fr 1fr; } }
     .metric { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; }
-    .metric.green  { background: var(--green-light);  border-color: #99f6e4; }
-    .metric.blue   { background: var(--blue-light);   border-color: #bfdbfe; }
-    .metric.amber  { background: var(--amber-light);  border-color: #fde68a; }
-    .metric.purple { background: var(--purple-light); border-color: #ddd6fe; }
-    .metric.red    { background: var(--red-light);    border-color: #fecaca; }
+    .metric.green  { background: var(--green-light);  border-color: #c9dbd3; }
+    .metric.blue   { background: var(--blue-light);   border-color: #cdd8e6; }
+    .metric.amber  { background: var(--amber-light);  border-color: #e6d6b0; }
+    .metric.purple { background: var(--purple-light); border-color: #d6d0e3; }
+    .metric.red    { background: var(--red-light);    border-color: #e9cfc8; }
     .metric-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; font-weight: 500; }
     .metric-value { font-size: 17px; font-weight: 600; }
     .metric.green  .metric-value { color: var(--green); }
@@ -105,7 +105,7 @@
     .bar-fill { height: 100%; border-radius: 5px; transition: width 0.4s ease; }
     .bar-val { font-size: 13px; font-weight: 600; min-width: 80px; text-align: right; }
 
-    .info-box { background: var(--blue-light); border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: #1e40af; margin-top: 1rem; line-height: 1.7; }
+    .info-box { background: var(--blue-light); border: 1px solid #cdd8e6; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: #22406a; margin-top: 1rem; line-height: 1.7; }
 
     .guide { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-top: 2rem; }
     .guide h2 { font-size: 20px; font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
@@ -123,6 +123,7 @@
     footer { text-align: center; padding: 2rem; color: var(--text3); font-size: 12px; border-top: 1px solid var(--border); margin-top: 2rem; }
     footer a { color: var(--green); text-decoration: none; }
   </style>
+  <link rel="stylesheet" href="/theme.css" />
 </head>
 <body>
 
@@ -132,15 +133,15 @@
   </div>
   <nav>
     <div class="nav-inner">
-      <a class="nav-item" href="/">🔥 배당금</a>
-<a class="nav-item" href="/salary.html">💵 연봉</a>
-<a class="nav-item" href="/loan.html">🏦 대출이자</a>
-<a class="nav-item" href="/retire.html">🏖️ 퇴직금</a>
-<a class="nav-item" href="/tax.html">📝 연말정산</a>
-<a class="nav-item active" href="/parttime.html">💼 알바수당</a>
-<a class="nav-item" href="/pension.html">🏛️ 국민연금</a>
-<a class="nav-item" href="/house.html">🏠 주택구매비용</a>
-      <a class="nav-item" href="/consult.html">💬 대출상담</a>
+      <a class="nav-item" href="/">배당금</a>
+<a class="nav-item" href="/salary.html">연봉</a>
+<a class="nav-item" href="/loan.html">대출이자</a>
+<a class="nav-item" href="/retire.html">퇴직금</a>
+<a class="nav-item" href="/tax.html">연말정산</a>
+<a class="nav-item active" href="/parttime.html">알바수당</a>
+<a class="nav-item" href="/pension.html">국민연금</a>
+<a class="nav-item" href="/house.html">주택구매비용</a>
+      <a class="nav-item" href="/consult.html">대출상담</a>
     </div>
   </nav>
 </header>
@@ -158,7 +159,7 @@
     <div class="field">
       <label>시급 <span>최저시급 이상 입력</span></label>
       <input type="number" id="hourlyWage" value="10030" min="10030" step="100" oninput="checkMinWage()" />
-      <div class="mw-warn" id="mw-warn">⚠️ 2026년 최저시급(10,030원)보다 낮습니다!</div>
+      <div class="mw-warn" id="mw-warn">2026년 최저시급(10,030원)보다 낮습니다!</div>
       <div class="input-hint">2026년 최저시급: 10,030원</div>
     </div>
     <div class="field" style="margin-top:4px;">
@@ -276,18 +277,18 @@
     <h2>알바수당 계산기 이용 방법</h2>
     <p>알바수당 계산기는 시급과 근무시간을 입력하면 기본급, 주휴수당, 야간수당, 초과근무수당을 포함한 실제 받아야 할 급여를 계산합니다. 2026년 최저시급 10,030원 기준으로 계산됩니다.</p>
 
-    <h3>📌 주휴수당이란?</h3>
+    <h3>주휴수당이란?</h3>
     <p>주 15시간 이상 근무하고 소정 근로일을 모두 출근한 근로자에게 주 1회 유급 휴일을 보장하는 제도입니다. 주휴수당 = 1일 근무시간 × 시급으로 계산됩니다.</p>
     <p>예를 들어 시급 10,030원, 하루 8시간 근무 시 주휴수당은 80,240원입니다. 월 4.345주로 환산하면 월 약 34만원의 주휴수당이 발생합니다.</p>
 
-    <h3>📌 야간수당이란?</h3>
+    <h3>야간수당이란?</h3>
     <p>오후 10시(22:00)부터 오전 6시(06:00) 사이에 근무하면 시급의 50%를 가산해서 지급해야 합니다. 야간 근무 1시간당 시급 × 1.5배를 받을 수 있습니다.</p>
 
-    <h3>📌 초과근무수당이란?</h3>
+    <h3>초과근무수당이란?</h3>
     <p>1주 40시간을 초과해 근무하면 초과 시간에 대해 시급의 50%를 가산해서 지급해야 합니다. 단, 5인 미만 사업장은 연장·야간수당 적용이 제외될 수 있습니다.</p>
 
     <div class="guide-box">
-      <p>💡 주휴수당을 포함하면 실제 시급은 명목 시급보다 약 20% 높아집니다. 시급 협상 시 주휴수당 포함 여부를 꼭 확인하세요!</p>
+      <p>주휴수당을 포함하면 실제 시급은 명목 시급보다 약 20% 높아집니다. 시급 협상 시 주휴수당 포함 여부를 꼭 확인하세요!</p>
     </div>
 
     <h2 style="margin-top:2rem;">자주 묻는 질문 (FAQ)</h2>
@@ -418,10 +419,10 @@ function calculate() {
   // 바 차트
   const barMax = weeklyTotal || 1;
   document.getElementById('bars').innerHTML = [
-    { label:'기본급',     val: basicPay,               color:'#2563eb' },
-    { label:'주휴수당',   val: holidayPay,              color:'#0d9488' },
-    { label:'야간수당',   val: nightPay,                color:'#d97706' },
-    { label:'초과수당',   val: overtimePay,             color:'#7c3aed' },
+    { label:'기본급',     val: basicPay,               color:'#2c4f7c' },
+    { label:'주휴수당',   val: holidayPay,              color:'#17604d' },
+    { label:'야간수당',   val: nightPay,                color:'#9a6412' },
+    { label:'초과수당',   val: overtimePay,             color:'#5a4a82' },
   ].filter(b => b.val > 0).map(item => `
     <div class="bar-row">
       <span class="bar-label">${item.label}</span>
@@ -432,10 +433,10 @@ function calculate() {
 
   // 안내
   const infoLines = [];
-  if (wage < MIN_WAGE) infoLines.push(`⚠️ 현재 시급이 2026년 최저시급(${MIN_WAGE.toLocaleString()}원)보다 낮습니다.`);
-  if (!holidayEligible && weeklyHours >= 15) infoLines.push(`💡 주 15시간 이상 근무 시 주휴수당을 받을 수 있어요!`);
-  if (holidayEligible) infoLines.push(`✅ 주휴수당 포함 시 실질 시급은 ${Math.round(weeklyTotal / weeklyHours).toLocaleString()}원이에요.`);
-  document.getElementById('info-box').textContent = infoLines.join(' ') || '✅ 근로기준법에 따른 수당이 모두 반영됐어요.';
+  if (wage < MIN_WAGE) infoLines.push(`현재 시급이 2026년 최저시급(${MIN_WAGE.toLocaleString()}원)보다 낮습니다.`);
+  if (!holidayEligible && weeklyHours >= 15) infoLines.push(`주 15시간 이상 근무 시 주휴수당을 받을 수 있어요!`);
+  if (holidayEligible) infoLines.push(`주휴수당 포함 시 실질 시급은 ${Math.round(weeklyTotal / weeklyHours).toLocaleString()}원이에요.`);
+  document.getElementById('info-box').textContent = infoLines.join(' ') || '근로기준법에 따른 수당이 모두 반영됐어요.';
 
   document.getElementById('result-area').classList.remove('hidden');
   document.getElementById('result-area').scrollIntoView({ behavior:'smooth', block:'start' });

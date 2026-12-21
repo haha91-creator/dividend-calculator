@@ -1,0 +1,171 @@
+/* ============================================================
+   계산기모음 공통 테마
+   - 각 페이지 <style> 뒤에 로드되어 기본 템플릿 느낌을 덜어냄
+   - 색상 값 자체는 각 페이지 :root 변수에 정의됨
+   ============================================================ */
+
+:root {
+  --radius: 6px;
+  --radius-sm: 4px;
+  --ink: #17191c;
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 숫자는 자릿수가 맞도록 고정폭 숫자 사용 */
+.metric-value, .bar-val, .result-yield, .selected-yield, .selected-ticker,
+input[type="number"], .amount-display .num, .hero-stat strong, table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 헤더 / 로고 / 내비 ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.logo::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.logo span { color: var(--text2); font-weight: 500; }
+
+.nav-item { gap: 0; padding: 12px 14px; }
+.nav-item:hover { background: transparent; color: var(--ink); }
+.nav-item.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+/* ---------- 페이지 타이틀 ---------- */
+main > .hero {
+  text-align: left;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--ink);
+}
+main > .hero h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin-bottom: 0.4rem;
+}
+main > .hero p { font-size: 15px; }
+
+/* ---------- 카드 / 라벨 ---------- */
+.card { border-radius: var(--radius); }
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- 버튼 / 칩: 알약 모양 → 각진 모양 ---------- */
+.filter-btn, .freq-btn, .chip, .mw-badge, .nav-badge, .result-tag {
+  border-radius: var(--radius-sm);
+}
+.filter-btn.active, .freq-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.tabs {
+  background: transparent;
+  padding: 0;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.tab-btn {
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 12px 8px;
+}
+.tab-btn.active {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+.calc-btn {
+  border-radius: var(--radius);
+  letter-spacing: -0.01em;
+  transition: background 0.15s;
+}
+.calc-btn:hover { opacity: 1; filter: brightness(0.9); }
+
+/* ---------- 결과 지표: 색 배경 박스 → 흰 바탕 + 상단 컬러 라인 ---------- */
+.metric,
+.metric.green, .metric.blue, .metric.red, .metric.amber, .metric.purple {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top-width: 3px;
+  border-radius: var(--radius-sm);
+}
+.metric.green  { border-top-color: var(--green); }
+.metric.blue   { border-top-color: var(--blue); }
+.metric.red    { border-top-color: var(--red); }
+.metric.amber  { border-top-color: var(--amber); }
+.metric.purple { border-top-color: var(--purple); }
+.metric-value { font-weight: 700; letter-spacing: -0.02em; }
+
+.bar-track, .bar-fill { border-radius: 2px; }
+
+/* 그라데이션 결과 배너 → 단색 */
+.result-summary, .result-hero { background: var(--green); border-radius: var(--radius); }
+.result-hero.warn { background: var(--red); }
+
+/* 검색 결과 드롭다운 그림자 완화 */
+.search-results { box-shadow: 0 4px 12px rgba(23, 25, 28, 0.08); }
+.search-icon { display: inline-flex; color: var(--text3); }
+
+/* ---------- 설명글 ---------- */
+.guide { border-radius: var(--radius); }
+.guide h2 { font-weight: 700; letter-spacing: -0.02em; border-bottom-color: var(--ink); }
+.guide h3 { color: var(--ink); font-weight: 700; }
+.guide-box { background: var(--surface2); border-left-color: var(--green); border-radius: 0; }
+
+footer a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 대출상담 페이지 ---------- */
+.page .card { border-radius: var(--radius); }
+.hero-badge {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+body > .hero { background: var(--navy); }
+body > .hero::before, body > .hero::after { display: none; }
+.trust-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 1px;
+}
+.loan-btn { border-radius: var(--radius-sm); padding: 16px 10px; }
+.loan-btn .lname { font-weight: 600; }
+.submit-btn, .back-btn, .field input, .field select, .field textarea, .privacy-wrap {
+  border-radius: var(--radius-sm);
+}
+nav a:not(.nav-item) { border-radius: var(--radius-sm); }
+nav a.active:not(.nav-item) { background: var(--ink); }
+.success-icon { font-size: 30px; color: var(--green); font-weight: 700; }

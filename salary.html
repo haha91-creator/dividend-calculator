@@ -16,10 +16,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>연봉 실수령액 계산기 — 세금 4대보험 공제 후 월급 계산</title>
   <meta name="description" content="연봉을 입력하면 소득세, 4대보험(국민연금, 건강보험, 고용보험, 장기요양보험) 공제 후 월 실수령액을 자동으로 계산합니다." />
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --bg: #f5f7fa; --surface: #ffffff; --surface2: #f0f3f8; --border: #e2e8f0; --text: #1a202c; --text2: #64748b; --text3: #94a3b8; --green: #0d9488; --green-light: #f0fdfa; --blue: #2563eb; --blue-light: #eff6ff; --red: #dc2626; --red-light: #fef2f2; --amber: #d97706; --amber-light: #fffbeb; --purple: #7c3aed; --purple-light: #f5f3ff; --radius: 12px; --radius-sm: 8px; }
+    :root { --bg: #f4f3ef; --surface: #ffffff; --surface2: #efede7; --border: #e2dfd6; --text: #17191c; --text2: #545a63; --text3: #8b9098; --green: #17604d; --green-light: #ecf2ef; --blue: #2c4f7c; --blue-light: #edf1f6; --red: #b23a2a; --red-light: #f7eeeb; --amber: #9a6412; --amber-light: #f6f0e2; --purple: #5a4a82; --purple-light: #f0eef5; --radius: 12px; --radius-sm: 8px; }
     body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
     .header-top { max-width: 980px; margin: 0 auto; padding: 1rem 1.5rem; }
@@ -59,9 +59,9 @@
     .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
     @media (max-width: 520px) { .metrics { grid-template-columns: 1fr 1fr; } }
     .metric { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; }
-    .metric.red   { background: var(--red-light);    border-color: #fecaca; }
-    .metric.amber { background: var(--amber-light);  border-color: #fde68a; }
-    .metric.blue  { background: var(--blue-light);   border-color: #bfdbfe; }
+    .metric.red   { background: var(--red-light);    border-color: #e9cfc8; }
+    .metric.amber { background: var(--amber-light);  border-color: #e6d6b0; }
+    .metric.blue  { background: var(--blue-light);   border-color: #cdd8e6; }
     .metric-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; font-weight: 500; }
     .metric-value { font-size: 17px; font-weight: 600; }
     .metric.red   .metric-value { color: var(--red); }
@@ -96,6 +96,7 @@
     footer { text-align: center; padding: 2rem; color: var(--text3); font-size: 12px; border-top: 1px solid var(--border); margin-top: 2rem; }
     footer a { color: var(--green); text-decoration: none; }
   </style>
+  <link rel="stylesheet" href="/theme.css" />
 </head>
 <body>
 <header>
@@ -104,15 +105,15 @@
   </div>
   <nav>
     <div class="nav-inner">
-      <a class="nav-item" href="/">🔥 배당금</a>
-<a class="nav-item active" href="/salary.html">💵 연봉</a>
-<a class="nav-item" href="/loan.html">🏦 대출이자</a>
-<a class="nav-item" href="/retire.html">🏖️ 퇴직금</a>
-<a class="nav-item" href="/tax.html">📝 연말정산</a>
-<a class="nav-item" href="/parttime.html">💼 알바수당</a>
-<a class="nav-item" href="/pension.html">🏛️ 국민연금</a>
-<a class="nav-item" href="/house.html">🏠 주택구매비용</a>
-      <a class="nav-item" href="/consult.html">💬 대출상담</a>
+      <a class="nav-item" href="/">배당금</a>
+<a class="nav-item active" href="/salary.html">연봉</a>
+<a class="nav-item" href="/loan.html">대출이자</a>
+<a class="nav-item" href="/retire.html">퇴직금</a>
+<a class="nav-item" href="/tax.html">연말정산</a>
+<a class="nav-item" href="/parttime.html">알바수당</a>
+<a class="nav-item" href="/pension.html">국민연금</a>
+<a class="nav-item" href="/house.html">주택구매비용</a>
+      <a class="nav-item" href="/consult.html">대출상담</a>
     </div>
   </nav>
 </header>
@@ -190,7 +191,7 @@
     <h2>연봉 실수령액 계산기 이용 방법</h2>
     <p>연봉 실수령액 계산기는 세전 연봉을 입력하면 소득세와 4대보험을 공제한 후 실제로 받게 되는 월 급여를 계산해 드립니다. 취업 준비생부터 직장인까지 연봉 협상 시 유용하게 활용할 수 있습니다.</p>
 
-    <h3>📌 4대보험이란?</h3>
+    <h3>4대보험이란?</h3>
     <p>4대보험은 국민연금, 건강보험, 고용보험, 장기요양보험을 말하며 근로자와 사업주가 각각 일정 비율로 부담합니다. 근로자 부담 기준 2026년 요율은 다음과 같습니다.</p>
     <ul>
       <li>국민연금: 4.5% (월 소득 상한 590만원)</li>
@@ -200,14 +201,14 @@
     </ul>
 
     <div class="guide-box">
-      <p>💡 국민연금은 월 소득이 590만원을 초과해도 590만원 기준으로 계산됩니다. 상한액은 매년 조정됩니다.</p>
+      <p>국민연금은 월 소득이 590만원을 초과해도 590만원 기준으로 계산됩니다. 상한액은 매년 조정됩니다.</p>
     </div>
 
-    <h3>📌 소득세 계산 방법</h3>
+    <h3>소득세 계산 방법</h3>
     <p>근로소득세는 연봉에서 근로소득공제와 인적공제(부양가족 1인당 150만원)를 적용한 과세표준에 누진세율을 적용해 계산합니다. 지방소득세는 소득세의 10%가 추가로 부과됩니다.</p>
     <p>부양가족 수가 많을수록, 자녀가 있을수록 세금 공제액이 늘어나 실수령액이 높아집니다.</p>
 
-    <h3>📌 연봉과 월급의 관계</h3>
+    <h3>연봉과 월급의 관계</h3>
     <p>일반적으로 연봉을 12로 나눈 금액이 월 세전 급여입니다. 단, 상여금이나 성과급이 포함된 경우 실제 월별 수령액이 다를 수 있습니다. 본 계산기는 연봉을 균등하게 12개월로 나누어 계산합니다.</p>
 
     <h2 style="margin-top:2rem;">자주 묻는 질문 (FAQ)</h2>
@@ -238,7 +239,7 @@ function setSalary(val){document.getElementById('salary').value=val;}
 function fmt(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
 function fmtNoWon(n){return Math.round(n).toLocaleString('ko-KR');}
 function calcIncomeTax(monthlyGross,dependents,children){let annualGross=monthlyGross*12;let laborDeduction=0;if(annualGross<=5000000)laborDeduction=annualGross*0.7;else if(annualGross<=15000000)laborDeduction=3500000+(annualGross-5000000)*0.4;else if(annualGross<=45000000)laborDeduction=7500000+(annualGross-15000000)*0.15;else if(annualGross<=100000000)laborDeduction=12000000+(annualGross-45000000)*0.05;else laborDeduction=14750000+(annualGross-100000000)*0.02;laborDeduction=Math.min(laborDeduction,20000000);let taxableIncome=annualGross-laborDeduction;taxableIncome-=dependents*1500000;taxableIncome=Math.max(taxableIncome,0);let tax=0;if(taxableIncome<=14000000)tax=taxableIncome*0.06;else if(taxableIncome<=50000000)tax=840000+(taxableIncome-14000000)*0.15;else if(taxableIncome<=88000000)tax=6240000+(taxableIncome-50000000)*0.24;else if(taxableIncome<=150000000)tax=15360000+(taxableIncome-88000000)*0.35;else if(taxableIncome<=300000000)tax=37060000+(taxableIncome-150000000)*0.38;else if(taxableIncome<=500000000)tax=94060000+(taxableIncome-300000000)*0.40;else tax=174060000+(taxableIncome-500000000)*0.42;if(children===1)tax-=150000;else if(children===2)tax-=350000;else if(children>=3)tax-=650000;tax=Math.max(tax,0);return Math.round(tax/12);}
-function calculate(){const annual=parseFloat(document.getElementById('salary').value)||0;const dep=parseInt(document.getElementById('dependents').value);const children=parseInt(document.getElementById('children').value);const monthly=annual/12;const pension=Math.min(monthly*0.045,265500);const health=monthly*0.03545;const longterm=health*0.1295;const employment=monthly*0.009;const incomeTax=calcIncomeTax(monthly,dep,children);const localTax=Math.round(incomeTax*0.1);const totalDeduct=pension+health+longterm+employment+incomeTax+localTax;const netMonthly=monthly-totalDeduct;const netAnnual=netMonthly*12;const effectiveRate=(totalDeduct/monthly)*100;document.getElementById('monthly-net').textContent=fmt(netMonthly);document.getElementById('annual-net').textContent=`연 실수령액 ${fmt(netAnnual)}`;document.getElementById('metrics').innerHTML=`<div class="metric red"><div class="metric-label">월 총 공제액</div><div class="metric-value">${fmt(totalDeduct)}</div></div><div class="metric amber"><div class="metric-label">실효 공제율</div><div class="metric-value">${effectiveRate.toFixed(1)}%</div></div><div class="metric blue"><div class="metric-label">월 세전 급여</div><div class="metric-value">${fmt(monthly)}</div></div>`;const deductions=[{name:'국민연금',rate:'4.5%',amount:pension},{name:'건강보험',rate:'3.545%',amount:health},{name:'장기요양보험',rate:'건보료×12.95%',amount:longterm},{name:'고용보험',rate:'0.9%',amount:employment},{name:'소득세',rate:'간이세액표',amount:incomeTax},{name:'지방소득세',rate:'소득세×10%',amount:localTax}];document.getElementById('deduction-body').innerHTML=deductions.map(d=>`<tr><td>${d.name}</td><td class="rate">${d.rate}</td><td class="amount">-${fmtNoWon(d.amount)}원</td></tr>`).join('')+`<tr class="total-row"><td>합계</td><td class="rate"></td><td class="amount">-${fmtNoWon(totalDeduct)}원</td></tr>`;document.getElementById('bars').innerHTML=[{label:'세전 월급',val:monthly,color:'#94a3b8'},{label:'실수령액',val:netMonthly,color:'#0d9488'},{label:'4대보험',val:pension+health+longterm+employment,color:'#d97706'},{label:'소득세',val:incomeTax+localTax,color:'#dc2626'}].map(item=>`<div class="bar-row"><span class="bar-label">${item.label}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(item.val/monthly)*100).toFixed(1)}%;background:${item.color};"></div></div><span class="bar-val">${fmt(item.val)}</span></div>`).join('');const compareList=[30000000,40000000,50000000,60000000,80000000,100000000];const maxNet=Math.max(...compareList.map(s=>(s/12)-calcMonthlyDeduct(s/12,1,0)));document.getElementById('compare-bars').innerHTML=compareList.map(s=>{const m=s/12;const d=calcMonthlyDeduct(m,1,0);const n=m-d;const isActive=s===annual;return`<div class="bar-row"><span class="bar-label" style="${isActive?'color:var(--green);font-weight:600;':''}">${(s/10000).toLocaleString()}만</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(n/maxNet)*100).toFixed(1)}%;background:${isActive?'#0d9488':'#cbd5e1'};"></div></div><span class="bar-val" style="${isActive?'color:var(--green);':''}">${fmt(n)}</span></div>`;}).join('');document.getElementById('result-area').classList.remove('hidden');document.getElementById('result-area').scrollIntoView({behavior:'smooth',block:'start'});}
+function calculate(){const annual=parseFloat(document.getElementById('salary').value)||0;const dep=parseInt(document.getElementById('dependents').value);const children=parseInt(document.getElementById('children').value);const monthly=annual/12;const pension=Math.min(monthly*0.045,265500);const health=monthly*0.03545;const longterm=health*0.1295;const employment=monthly*0.009;const incomeTax=calcIncomeTax(monthly,dep,children);const localTax=Math.round(incomeTax*0.1);const totalDeduct=pension+health+longterm+employment+incomeTax+localTax;const netMonthly=monthly-totalDeduct;const netAnnual=netMonthly*12;const effectiveRate=(totalDeduct/monthly)*100;document.getElementById('monthly-net').textContent=fmt(netMonthly);document.getElementById('annual-net').textContent=`연 실수령액 ${fmt(netAnnual)}`;document.getElementById('metrics').innerHTML=`<div class="metric red"><div class="metric-label">월 총 공제액</div><div class="metric-value">${fmt(totalDeduct)}</div></div><div class="metric amber"><div class="metric-label">실효 공제율</div><div class="metric-value">${effectiveRate.toFixed(1)}%</div></div><div class="metric blue"><div class="metric-label">월 세전 급여</div><div class="metric-value">${fmt(monthly)}</div></div>`;const deductions=[{name:'국민연금',rate:'4.5%',amount:pension},{name:'건강보험',rate:'3.545%',amount:health},{name:'장기요양보험',rate:'건보료×12.95%',amount:longterm},{name:'고용보험',rate:'0.9%',amount:employment},{name:'소득세',rate:'간이세액표',amount:incomeTax},{name:'지방소득세',rate:'소득세×10%',amount:localTax}];document.getElementById('deduction-body').innerHTML=deductions.map(d=>`<tr><td>${d.name}</td><td class="rate">${d.rate}</td><td class="amount">-${fmtNoWon(d.amount)}원</td></tr>`).join('')+`<tr class="total-row"><td>합계</td><td class="rate"></td><td class="amount">-${fmtNoWon(totalDeduct)}원</td></tr>`;document.getElementById('bars').innerHTML=[{label:'세전 월급',val:monthly,color:'#8b9098'},{label:'실수령액',val:netMonthly,color:'#17604d'},{label:'4대보험',val:pension+health+longterm+employment,color:'#9a6412'},{label:'소득세',val:incomeTax+localTax,color:'#b23a2a'}].map(item=>`<div class="bar-row"><span class="bar-label">${item.label}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(item.val/monthly)*100).toFixed(1)}%;background:${item.color};"></div></div><span class="bar-val">${fmt(item.val)}</span></div>`).join('');const compareList=[30000000,40000000,50000000,60000000,80000000,100000000];const maxNet=Math.max(...compareList.map(s=>(s/12)-calcMonthlyDeduct(s/12,1,0)));document.getElementById('compare-bars').innerHTML=compareList.map(s=>{const m=s/12;const d=calcMonthlyDeduct(m,1,0);const n=m-d;const isActive=s===annual;return`<div class="bar-row"><span class="bar-label" style="${isActive?'color:var(--green);font-weight:600;':''}">${(s/10000).toLocaleString()}만</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(n/maxNet)*100).toFixed(1)}%;background:${isActive?'#17604d':'#d3cfc4'};"></div></div><span class="bar-val" style="${isActive?'color:var(--green);':''}">${fmt(n)}</span></div>`;}).join('');document.getElementById('result-area').classList.remove('hidden');document.getElementById('result-area').scrollIntoView({behavior:'smooth',block:'start'});}
 function calcMonthlyDeduct(monthly,dep,children){const pension=Math.min(monthly*0.045,265500);const health=monthly*0.03545;const longterm=health*0.1295;const employment=monthly*0.009;const incomeTax=calcIncomeTax(monthly,dep,children);const localTax=Math.round(incomeTax*0.1);return pension+health+longterm+employment+incomeTax+localTax;}
 </script>
 </body>

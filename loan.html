@@ -16,10 +16,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>대출이자 계산기 — 원리금균등 원금균등 상환 월 납입금 계산</title>
   <meta name="description" content="대출금액, 금리, 상환기간을 입력하면 원리금균등·원금균등 상환방식별 월 납입금과 총 이자를 자동으로 계산합니다." />
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --bg: #f5f7fa; --surface: #ffffff; --surface2: #f0f3f8; --border: #e2e8f0; --text: #1a202c; --text2: #64748b; --text3: #94a3b8; --green: #0d9488; --green-light: #f0fdfa; --blue: #2563eb; --blue-light: #eff6ff; --red: #dc2626; --red-light: #fef2f2; --amber: #d97706; --amber-light: #fffbeb; --radius: 12px; --radius-sm: 8px; }
+    :root { --bg: #f4f3ef; --surface: #ffffff; --surface2: #efede7; --border: #e2dfd6; --text: #17191c; --text2: #545a63; --text3: #8b9098; --green: #17604d; --green-light: #ecf2ef; --blue: #2c4f7c; --blue-light: #edf1f6; --red: #b23a2a; --red-light: #f7eeeb; --amber: #9a6412; --amber-light: #f6f0e2; --radius: 12px; --radius-sm: 8px; }
     body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
     .header-top { max-width: 980px; margin: 0 auto; padding: 1rem 1.5rem; }
@@ -56,9 +56,9 @@
     .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
     @media (max-width: 520px) { .metrics { grid-template-columns: 1fr 1fr; } }
     .metric { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; }
-    .metric.red   { background: var(--red-light);   border-color: #fecaca; }
-    .metric.amber { background: var(--amber-light);  border-color: #fde68a; }
-    .metric.blue  { background: var(--blue-light);   border-color: #bfdbfe; }
+    .metric.red   { background: var(--red-light);   border-color: #e9cfc8; }
+    .metric.amber { background: var(--amber-light);  border-color: #e6d6b0; }
+    .metric.blue  { background: var(--blue-light);   border-color: #cdd8e6; }
     .metric-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; font-weight: 500; }
     .metric-value { font-size: 17px; font-weight: 600; }
     .metric.red   .metric-value { color: var(--red); }
@@ -77,7 +77,7 @@
     .schedule-table td:first-child { text-align: left; color: var(--text); font-weight: 500; }
     .schedule-table tr:last-child td { border-bottom: none; font-weight: 600; background: var(--surface2); color: var(--text); }
     .schedule-toggle { font-size: 13px; color: var(--green); cursor: pointer; margin-top: 10px; display: inline-block; }
-    .info-box { background: var(--blue-light); border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: #1e40af; margin-top: 1rem; }
+    .info-box { background: var(--blue-light); border: 1px solid #cdd8e6; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: #22406a; margin-top: 1rem; }
     .guide { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-top: 2rem; }
     .guide h2 { font-size: 20px; font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
     .guide h3 { font-size: 16px; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--green); }
@@ -94,6 +94,7 @@
     footer { text-align: center; padding: 2rem; color: var(--text3); font-size: 12px; border-top: 1px solid var(--border); margin-top: 2rem; }
     footer a { color: var(--green); text-decoration: none; }
   </style>
+  <link rel="stylesheet" href="/theme.css" />
 </head>
 <body>
 <header>
@@ -102,15 +103,15 @@
   </div>
   <nav>
     <div class="nav-inner">
-      <a class="nav-item" href="/">🔥 배당금</a>
-<a class="nav-item" href="/salary.html">💵 연봉</a>
-<a class="nav-item active" href="/loan.html">🏦 대출이자</a>
-<a class="nav-item" href="/retire.html">🏖️ 퇴직금</a>
-<a class="nav-item" href="/tax.html">📝 연말정산</a>
-<a class="nav-item" href="/parttime.html">💼 알바수당</a>
-<a class="nav-item" href="/pension.html">🏛️ 국민연금</a>
-<a class="nav-item" href="/house.html">🏠 주택구매비용</a>
-      <a class="nav-item" href="/consult.html">💬 대출상담</a>
+      <a class="nav-item" href="/">배당금</a>
+<a class="nav-item" href="/salary.html">연봉</a>
+<a class="nav-item active" href="/loan.html">대출이자</a>
+<a class="nav-item" href="/retire.html">퇴직금</a>
+<a class="nav-item" href="/tax.html">연말정산</a>
+<a class="nav-item" href="/parttime.html">알바수당</a>
+<a class="nav-item" href="/pension.html">국민연금</a>
+<a class="nav-item" href="/house.html">주택구매비용</a>
+      <a class="nav-item" href="/consult.html">대출상담</a>
     </div>
   </nav>
 </header>
@@ -209,17 +210,17 @@
     <h2>대출이자 계산기 이용 방법</h2>
     <p>대출이자 계산기는 대출금액, 금리, 상환기간을 입력하면 월 납입금과 총 이자를 자동으로 계산합니다. 주택담보대출, 신용대출, 전세자금대출 등 다양한 대출에 활용할 수 있습니다.</p>
 
-    <h3>📌 원리금균등 상환이란?</h3>
+    <h3>원리금균등 상환이란?</h3>
     <p>매달 동일한 금액을 납부하는 방식입니다. 초기에는 이자 비중이 높고 원금 비중이 낮지만, 시간이 지날수록 원금 비중이 높아집니다. 매달 납입금이 일정해 가계 지출 계획을 세우기 쉽다는 장점이 있습니다. 주택담보대출에서 가장 많이 사용되는 방식입니다.</p>
 
-    <h3>📌 원금균등 상환이란?</h3>
+    <h3>원금균등 상환이란?</h3>
     <p>매달 동일한 원금을 상환하고 여기에 남은 잔액에 대한 이자를 더해 납부하는 방식입니다. 초기 납입금이 높지만 시간이 지날수록 줄어듭니다. 원리금균등 방식보다 총 이자가 적어 유리하지만, 초기 부담이 크다는 단점이 있습니다.</p>
 
-    <h3>📌 만기일시상환이란?</h3>
+    <h3>만기일시상환이란?</h3>
     <p>대출 기간 동안 이자만 납부하다가 만기에 원금 전액을 한 번에 상환하는 방식입니다. 매달 납입금이 가장 적지만 총 이자가 가장 많습니다. 단기 자금이 필요하거나 만기에 목돈을 마련할 수 있는 경우에 적합합니다.</p>
 
     <div class="guide-box">
-      <p>💡 금리가 1%p 오르면 3억원 30년 대출 기준 월 납입금이 약 16만원 증가합니다. 금리 변동에 주의하세요.</p>
+      <p>금리가 1%p 오르면 3억원 30년 대출 기준 월 납입금이 약 16만원 증가합니다. 금리 변동에 주의하세요.</p>
     </div>
 
     <h2 style="margin-top:2rem;">자주 묻는 질문 (FAQ)</h2>
@@ -253,7 +254,7 @@ function fmt(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
 function fmtNo(n){return Math.round(n).toLocaleString('ko-KR');}
 function calculate(){const P=parseFloat(document.getElementById('principal').value)||0;const annualRate=parseFloat(document.getElementById('rate').value)||0;const n=parseInt(document.getElementById('period').value);const r=annualRate/100/12;let schedule=[];if(method==='equal'){const M=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);let balance=P;for(let i=1;i<=n;i++){const interest=balance*r;const principal=M-interest;balance-=principal;schedule.push({month:i,payment:Math.round(M),principal:Math.round(principal),interest:Math.round(interest),balance:Math.max(0,Math.round(balance))});}document.getElementById('monthly-label').textContent='월 납입금 (고정)';document.getElementById('monthly-payment').textContent=fmt(M);document.getElementById('monthly-sub').textContent='매달 동일하게 납부';}else if(method==='principal'){const monthlyPrincipal=P/n;let balance=P;for(let i=1;i<=n;i++){const interest=balance*r;const payment=monthlyPrincipal+interest;balance-=monthlyPrincipal;schedule.push({month:i,payment:Math.round(payment),principal:Math.round(monthlyPrincipal),interest:Math.round(interest),balance:Math.max(0,Math.round(balance))});}document.getElementById('monthly-label').textContent='첫 달 납입금';document.getElementById('monthly-payment').textContent=fmt(schedule[0].payment);document.getElementById('monthly-sub').textContent=`마지막 달 ${fmt(schedule[n-1].payment)}`;}else{const monthlyInterest=P*r;for(let i=1;i<=n;i++){const isLast=i===n;schedule.push({month:i,payment:Math.round(isLast?P+monthlyInterest:monthlyInterest),principal:Math.round(isLast?P:0),interest:Math.round(monthlyInterest),balance:isLast?0:P});}document.getElementById('monthly-label').textContent='월 이자 납입금';document.getElementById('monthly-payment').textContent=fmt(P*r);document.getElementById('monthly-sub').textContent=`만기 시 원금 ${fmt(P)} 일시 상환`;}
 fullSchedule=schedule;const totalPayment=schedule.reduce((s,r)=>s+r.payment,0);const totalInterest=schedule.reduce((s,r)=>s+r.interest,0);document.getElementById('total-interest').textContent=fmt(totalInterest);document.getElementById('interest-rate-label').textContent=`원금 대비 ${(totalInterest/P*100).toFixed(1)}%`;document.getElementById('metrics').innerHTML=`<div class="metric blue"><div class="metric-label">대출 원금</div><div class="metric-value">${fmt(P)}</div></div><div class="metric red"><div class="metric-label">총 납입액</div><div class="metric-value">${fmt(totalPayment)}</div></div><div class="metric amber"><div class="metric-label">대출 기간</div><div class="metric-value">${n>=12?Math.floor(n/12)+'년':''}${n%12?(n%12)+'개월':''}</div></div>`;
-document.getElementById('bars').innerHTML=[{label:'대출 원금',val:P,color:'#2563eb'},{label:'총 이자',val:totalInterest,color:'#dc2626'},{label:'총 납입',val:totalPayment,color:'#0d9488'}].map(item=>`<div class="bar-row"><span class="bar-label">${item.label}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(item.val/totalPayment)*100).toFixed(1)}%;background:${item.color};"></div></div><span class="bar-val">${fmt(item.val)}</span></div>`).join('');
+document.getElementById('bars').innerHTML=[{label:'대출 원금',val:P,color:'#2c4f7c'},{label:'총 이자',val:totalInterest,color:'#b23a2a'},{label:'총 납입',val:totalPayment,color:'#17604d'}].map(item=>`<div class="bar-row"><span class="bar-label">${item.label}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(item.val/totalPayment)*100).toFixed(1)}%;background:${item.color};"></div></div><span class="bar-val">${fmt(item.val)}</span></div>`).join('');
 const calcEqual=()=>{const M=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);return{monthly:M,total:M*n,interest:M*n-P};};const calcPrincipal=()=>{let ti=0,bal=P;for(let i=0;i<n;i++){ti+=bal*r;bal-=P/n;}return{monthly:P/n+P*r,total:P+ti,interest:ti};};const calcBullet=()=>{const mi=P*r;return{monthly:mi,total:P+mi*n,interest:mi*n};};const eq=calcEqual(),pr=calcPrincipal(),bl=calcBullet();const methods=[{name:'원리금균등',color:'var(--green)',data:eq,key:'equal'},{name:'원금균등',color:'var(--blue)',data:pr,key:'principal'},{name:'만기일시',color:'var(--amber)',data:bl,key:'bullet'}];
 document.getElementById('compare').innerHTML=methods.map(m=>`<div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;margin-bottom:10px;${method===m.key?'border-color:var(--green);background:var(--green-light);':''}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-weight:600;font-size:14px;color:${m.color};">${m.name}</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:13px;"><div><div style="color:var(--text3);margin-bottom:2px;">첫 달 납입</div><div style="font-weight:600;">${fmt(m.data.monthly)}</div></div><div><div style="color:var(--text3);margin-bottom:2px;">총 이자</div><div style="font-weight:600;color:var(--red);">${fmt(m.data.interest)}</div></div><div><div style="color:var(--text3);margin-bottom:2px;">총 납입액</div><div style="font-weight:600;">${fmt(m.data.total)}</div></div></div></div>`).join('');
 renderSchedule(false);document.getElementById('schedule-count').textContent=`(총 ${n}회)`;document.getElementById('result-area').classList.remove('hidden');document.getElementById('result-area').scrollIntoView({behavior:'smooth',block:'start'});}

@@ -7,17 +7,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>주택 구매 비용 계산기 — 취득세 대출 총비용 계산</title>
   <meta name="description" content="집값을 입력하면 취득세, 법무사, 중개보수, 인지세 등 모든 부대비용과 대출 가능 금액, 월 상환금까지 한 번에 계산합니다." />
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f5f7fa; --surface: #ffffff; --surface2: #f0f3f8; --border: #e2e8f0;
-      --text: #1a202c; --text2: #64748b; --text3: #94a3b8;
-      --green: #0d9488; --green-light: #f0fdfa;
-      --blue: #2563eb; --blue-light: #eff6ff;
-      --red: #dc2626; --red-light: #fef2f2;
-      --amber: #d97706; --amber-light: #fffbeb;
-      --purple: #7c3aed; --purple-light: #f5f3ff;
+      --bg: #f4f3ef; --surface: #ffffff; --surface2: #efede7; --border: #e2dfd6;
+      --text: #17191c; --text2: #545a63; --text3: #8b9098;
+      --green: #17604d; --green-light: #ecf2ef;
+      --blue: #2c4f7c; --blue-light: #edf1f6;
+      --red: #b23a2a; --red-light: #f7eeeb;
+      --amber: #9a6412; --amber-light: #f6f0e2;
+      --purple: #5a4a82; --purple-light: #f0eef5;
       --radius: 12px; --radius-sm: 8px;
     }
     body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
@@ -60,7 +60,7 @@
     .calc-btn:hover { opacity: 0.9; }
 
     /* 결과 */
-    .result-summary { background: linear-gradient(135deg, #0d9488, #0891b2); border-radius: var(--radius); padding: 2rem; margin-bottom: 1rem; color: white; }
+    .result-summary { background: linear-gradient(135deg, #17604d, #17604d); border-radius: var(--radius); padding: 2rem; margin-bottom: 1rem; color: white; }
     .result-summary-title { font-size: 14px; opacity: 0.85; margin-bottom: 1rem; text-align: center; }
     .result-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .result-summary-item { background: rgba(255,255,255,0.15); border-radius: var(--radius-sm); padding: 1rem; text-align: center; }
@@ -69,11 +69,11 @@
 
     .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 1rem; }
     .metric { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; }
-    .metric.green  { background: var(--green-light);  border-color: #99f6e4; }
-    .metric.blue   { background: var(--blue-light);   border-color: #bfdbfe; }
-    .metric.red    { background: var(--red-light);    border-color: #fecaca; }
-    .metric.amber  { background: var(--amber-light);  border-color: #fde68a; }
-    .metric.purple { background: var(--purple-light); border-color: #ddd6fe; }
+    .metric.green  { background: var(--green-light);  border-color: #c9dbd3; }
+    .metric.blue   { background: var(--blue-light);   border-color: #cdd8e6; }
+    .metric.red    { background: var(--red-light);    border-color: #e9cfc8; }
+    .metric.amber  { background: var(--amber-light);  border-color: #e6d6b0; }
+    .metric.purple { background: var(--purple-light); border-color: #d6d0e3; }
     .metric-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; font-weight: 500; }
     .metric-value { font-size: 20px; font-weight: 600; }
     .metric.green  .metric-value { color: var(--green); }
@@ -97,8 +97,8 @@
     .bar-fill { height: 100%; border-radius: 5px; transition: width 0.4s ease; }
     .bar-val { font-size: 13px; font-weight: 600; min-width: 90px; text-align: right; }
 
-    .info-box { background: var(--blue-light); border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: #1e40af; margin-top: 1rem; line-height: 1.7; }
-    .warn-box { background: var(--amber-light); border-left: 3px solid var(--amber); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 1rem; font-size: 13px; color: #92400e; line-height: 1.7; }
+    .info-box { background: var(--blue-light); border: 1px solid #cdd8e6; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: #22406a; margin-top: 1rem; line-height: 1.7; }
+    .warn-box { background: var(--amber-light); border-left: 3px solid var(--amber); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 1rem; font-size: 13px; color: #7a4e0e; line-height: 1.7; }
 
     .guide { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-top: 2rem; }
     .guide h2 { font-size: 20px; font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
@@ -120,6 +120,7 @@
     footer { text-align: center; padding: 2rem; color: var(--text3); font-size: 12px; border-top: 1px solid var(--border); margin-top: 2rem; }
     footer a { color: var(--green); text-decoration: none; }
   </style>
+  <link rel="stylesheet" href="/theme.css" />
 </head>
 <body>
 
@@ -129,15 +130,15 @@
   </div>
   <nav>
     <div class="nav-inner">
-      <a class="nav-item" href="/">🔥 배당금</a>
-<a class="nav-item" href="/salary.html">💵 연봉</a>
-<a class="nav-item" href="/loan.html">🏦 대출이자</a>
-<a class="nav-item" href="/retire.html">🏖️ 퇴직금</a>
-<a class="nav-item" href="/tax.html">📝 연말정산</a>
-<a class="nav-item" href="/parttime.html">💼 알바수당</a>
-<a class="nav-item" href="/pension.html">🏛️ 국민연금</a>
-<a class="nav-item active" href="/house.html">🏠 주택구매비용</a>
-      <a class="nav-item" href="/consult.html">💬 대출상담</a>
+      <a class="nav-item" href="/">배당금</a>
+<a class="nav-item" href="/salary.html">연봉</a>
+<a class="nav-item" href="/loan.html">대출이자</a>
+<a class="nav-item" href="/retire.html">퇴직금</a>
+<a class="nav-item" href="/tax.html">연말정산</a>
+<a class="nav-item" href="/parttime.html">알바수당</a>
+<a class="nav-item" href="/pension.html">국민연금</a>
+<a class="nav-item active" href="/house.html">주택구매비용</a>
+      <a class="nav-item" href="/consult.html">대출상담</a>
     </div>
   </nav>
 </header>
@@ -230,7 +231,7 @@
   <div id="result-area" class="hidden" style="margin-top:1.5rem;">
 
     <div class="result-summary">
-      <div class="result-summary-title">💰 주택 구매 총 비용 요약</div>
+      <div class="result-summary-title">주택 구매 총 비용 요약</div>
       <div class="result-summary-grid">
         <div class="result-summary-item">
           <div class="result-summary-label">실제 필요 현금</div>
@@ -276,7 +277,7 @@
     </div>
 
     <div id="warn-dsr" class="warn-box hidden">
-      ⚠️ 희망 대출금액이 DSR 40% 기준을 초과할 수 있어요. 실제 대출 가능 여부는 금융기관에 확인하세요.
+      희망 대출금액이 DSR 40% 기준을 초과할 수 있어요. 실제 대출 가능 여부는 금융기관에 확인하세요.
     </div>
 
   </div>
@@ -286,7 +287,7 @@
     <h2>주택 구매 시 필요한 비용 총정리</h2>
     <p>집을 살 때는 매매가격 외에도 다양한 부대비용이 발생합니다. 사전에 정확한 비용을 파악해야 자금 계획을 세울 수 있습니다.</p>
 
-    <h3>📌 취득세</h3>
+    <h3>취득세</h3>
     <p>주택을 취득할 때 내는 세금으로 주택 가격과 보유 주택 수에 따라 세율이 달라집니다.</p>
     <table class="tax-table">
       <thead><tr><th>구분</th><th>주택 가격</th><th>취득세율</th></tr></thead>
@@ -299,14 +300,14 @@
       </tbody>
     </table>
 
-    <h3>📌 LTV란?</h3>
+    <h3>LTV란?</h3>
     <p>LTV(주택담보대출비율)는 주택 가격 대비 대출 가능 금액의 비율입니다. 투기과열지구는 LTV 40~50%, 일반 지역은 LTV 60~70%가 적용됩니다.</p>
 
-    <h3>📌 DSR이란?</h3>
+    <h3>DSR이란?</h3>
     <p>DSR(총부채원리금상환비율)은 연 소득 대비 모든 대출의 연간 원리금 상환액 비율입니다. 은행권 기준 DSR 40%를 초과하면 대출이 제한됩니다.</p>
 
     <div class="guide-box">
-      <p>💡 집값의 약 4~6% 정도를 부대비용으로 준비하세요. 5억 집이라면 약 2,000~3,000만원의 추가 비용이 필요해요!</p>
+      <p>집값의 약 4~6% 정도를 부대비용으로 준비하세요. 5억 집이라면 약 2,000~3,000만원의 추가 비용이 필요해요!</p>
     </div>
 
     <h2 style="margin-top:2rem;">자주 묻는 질문 (FAQ)</h2>
@@ -477,7 +478,7 @@ function calculate() {
     </div>
     <div style="font-size:13px;color:var(--text2);">
       DSR <strong style="color:${dsr<=40?'var(--green)':'var(--red)'};">${fmtPct(dsr)}</strong>
-      (기준 40% · ${dsr<=40?'✅ 적정':'⚠️ 초과 가능성'})
+      (기준 40% · ${dsr<=40?'적정':'초과 가능성'})
       · 연간 상환액 ${fmt(annualPayment)}
     </div>
   `;
@@ -485,11 +486,11 @@ function calculate() {
   // 바 차트
   const barMax = totalCost;
   document.getElementById('bars').innerHTML = [
-    { label:'매매가격',   val: price,       color:'#2563eb' },
-    { label:'취득세',     val: totalTax,    color:'#dc2626' },
-    { label:'중개보수',   val: agentFee,    color:'#d97706' },
-    { label:'법무사',     val: legalFee,    color:'#7c3aed' },
-    { label:'기타비용',   val: stampTax+bondCost+movingCost, color:'#94a3b8' },
+    { label:'매매가격',   val: price,       color:'#2c4f7c' },
+    { label:'취득세',     val: totalTax,    color:'#b23a2a' },
+    { label:'중개보수',   val: agentFee,    color:'#9a6412' },
+    { label:'법무사',     val: legalFee,    color:'#5a4a82' },
+    { label:'기타비용',   val: stampTax+bondCost+movingCost, color:'#8b9098' },
   ].map(item => `
     <div class="bar-row">
       <span class="bar-label">${item.label}</span>
@@ -499,7 +500,7 @@ function calculate() {
   `).join('');
 
   document.getElementById('loan-info').textContent =
-    `💡 실제 필요 현금 ${fmt(cashNeeded)} = 총 취득비용 ${fmt(totalCost)} - 대출 ${fmt(actualLoan)}`;
+    `실제 필요 현금 ${fmt(cashNeeded)} = 총 취득비용 ${fmt(totalCost)} - 대출 ${fmt(actualLoan)}`;
 
   document.getElementById('warn-dsr').classList.toggle('hidden', dsr <= 40);
   document.getElementById('result-area').classList.remove('hidden');
